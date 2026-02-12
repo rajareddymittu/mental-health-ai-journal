@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mental Health AI Journal</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🧠 Mental Health AI Journal</h1>
+        <p class="subtitle">Track emotions, analyze patterns, and monitor your mental wellbeing with AI-powered insights</p>
+      </header>
+
+      <div class="grid">
+        <!-- Register Section -->
+        <section class="card">
+          <h2>👤 Register User</h2>
+          <form id="registerForm">
+            <label>Email Address</label>
+            <input type="email" id="regEmail" placeholder="your.email@example.com" required />
+            <label>User ID (Optional)</label>
+            <input type="text" id="regUserId" placeholder="e.g., john123 or leave blank to auto-generate (must start with a letter)" />
+            <small style="color: #888; display: block; margin-top: 4px;">Format: Start with a letter, use letters/numbers/hyphens only</small>
+            <button type="submit">Register Account</button>
+          </form>
+          <div class="output-section" id="registerOutput" style="display: none;">
+            <h3>✅ Account Created</h3>
+            <p class="muted">User ID: <strong id="userId">-</strong></p>
+          </div>
+        </section>
+
+        <!-- Analyze Section -->
+        <section class="card">
+          <h2>📝 Analyze Entry</h2>
+          <form id="analyzeForm">
+            <label>User ID</label>
+            <input type="text" id="userIdInput" placeholder="Enter your User ID (e.g., USR-john123456)" required />
+            <label>Write Your Journal Entry</label>
+            <textarea id="entryText" rows="6" placeholder="Express your thoughts and feelings..." required></textarea>
+            <button type="submit">🔍 Analyze with AI</button>
+          </form>
+          <div id="analysisOutput"></div>
+        </section>
+      </div>
+
+      <!-- Detailed Analysis Results -->
+      <section class="card" id="detailedResults" style="display: none;">
+        <h2>📊 Detailed Analysis Report</h2>
+        
+        <div class="output-section">
+          <h3>🎭 Emotion Breakdown</h3>
+          <div class="analysis-grid" id="emotionGrid"></div>
+        </div>
+
+        <div class="output-section">
+          <h3>⚠️ Mental Health Assessment</h3>
+          <div id="riskAssessment"></div>
+        </div>
+
+        <div class="output-section">
+          <h3>💡 Text Analysis Insights</h3>
+          <div id="textInsights"></div>
+        </div>
+
+        <div class="output-section">
+          <h3>🔑 Key Topics & Themes</h3>
+          <div id="keywords"></div>
+        </div>
+
+        <div class="output-section">
+          <h3>📈 Recommendations</h3>
+          <div id="recommendations"></div>
+        </div>
+      </section>
+
+      <!-- View Entries Section -->
+      <section class="card">
+        <h2>📚 Your Journal Entries</h2>
+        <form id="entriesForm">
+          <label>User ID</label>
+          <input type="text" id="entriesUserId" placeholder="Enter your User ID (e.g., USR-john123456)" required />
+          <button type="submit">📖 Load My Entries</button>
+        </form>
+        <div id="entriesList" class="entries"></div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
